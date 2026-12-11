@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Fé Explicada · Curso de Teologia Católica para Leigos</title>
+<meta name="description" content="A Missa, a Bíblia, Nossa Senhora e Fátima, os sacramentos e as perguntas difíceis, explicados de forma simples. 7 módulos em PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vinho:#791c27; --destaque:#8b1a1a; --verde:#198754; --verde-esc:#146c43;
+    --creme:#faf3e2; --marfim:#fafaf7; --pergaminho:#f2f0eb; --ouro:#b4913f;
+    --tinta:#1f1f1f; --titulo:#0f0f1a; --cinza:#6b6870;
+    --escuro:linear-gradient(170deg,#1a1a2e 0,#0f0f1a 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--tinta);background:var(--marfim)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--titulo);line-height:1.22}
+  h1{font-size:clamp(28px,6.6vw,40px);font-weight:700}
+  h2{font-size:clamp(25px,5.6vw,34px);font-weight:700;margin-bottom:14px}
+  h3{font-size:20px;font-weight:600}
+  h1 em,h2 em{font-style:normal;color:var(--destaque)}
+  p+p{margin-top:12px}
+  .sec{padding:56px 0;text-align:center}
+  .sec-marfim{background:var(--marfim)} .sec-perg{background:var(--pergaminho)}
+  .sec-creme{background:var(--creme)} .sec-escuro{background:var(--escuro);color:#f3eee3}
+  .sec-escuro h2,.sec-escuro h3{color:#fff} .sec-escuro h2 em{color:#e6c77a}
+  .olho{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho);margin-bottom:12px}
+  .sec-escuro .olho{color:#e6c77a}
+  .lead{font-size:17.5px;color:#2f2b33}
+  .sec-escuro .lead{color:#e9e3d6}
+
+  /* barra do topo */
+  .barra{position:sticky;top:0;z-index:20;background:var(--vinho);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-align:center;padding:9px 12px;text-transform:uppercase}
+  .barra span{opacity:.75;font-weight:500}
+
+  /* hero */
+  .hero{background:var(--creme);padding:34px 0 46px;text-align:center}
+  .hero h1{margin:6px 0 14px}
+  .mostra{margin:26px 0 8px;font-weight:600}
+  .mock{margin:8px auto 22px;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(15,15,26,.28)}
+  .mock img{width:100%}
+  .checks{list-style:none;display:inline-block;text-align:left;margin:4px 0 20px}
+  .checks li{padding-left:28px;position:relative;font-weight:500;margin:5px 0}
+  .checks li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+  .preco-bloco .por{font-size:15px;color:var(--cinza)}
+  .preco-bloco .valor{font-family:Lora,Georgia,serif;font-size:46px;font-weight:700;color:var(--titulo);line-height:1.1}
+  .preco-bloco .nota{font-size:14px;color:var(--verde-esc);font-weight:600}
+  .btn{display:block;width:100%;max-width:440px;margin:22px auto 0;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;padding:18px 16px;border-radius:12px;box-shadow:0 6px 0 var(--verde-esc),0 10px 24px rgba(25,135,84,.28);transition:transform .12s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--verde-esc)}
+  .confia{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--cinza);margin-top:14px}
+  .sec-escuro .confia{color:#bdb6a8}
+  .confia span::before{content:"🔒 ";font-size:12px}
+  .confia span+span::before{content:"✓ "}
+
+  /* por dentro */
+  .grelha{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+  .grelha img{border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.14);border:1px solid #e6dfcd}
+  .lista-v{list-style:none;text-align:left;max-width:460px;margin:8px auto 0}
+  .lista-v li{background:#fff;border:1px solid #e9e4d8;border-radius:10px;padding:12px 14px 12px 44px;position:relative;margin:8px 0;font-weight:500}
+  .lista-v li::before{content:"✓";position:absolute;left:14px;top:11px;width:20px;height:20px;border-radius:50%;background:var(--verde);color:#fff;font-size:12px;display:grid;place-items:center}
+
+  /* perguntas */
+  .perguntas{list-style:none;text-align:left;margin:24px 0}
+  .perguntas li{background:#fff;border-left:4px solid var(--destaque);border-radius:8px;padding:14px 16px;margin:10px 0;font-family:Lora,Georgia,serif;font-size:17px;font-weight:500;color:var(--titulo);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+
+  /* foto */
+  .foto{margin:26px auto;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+  .foto img{width:100%}
+  .legenda{font-size:13.5px;color:var(--cinza);font-style:italic;margin-top:-14px;margin-bottom:22px}
+  .frase{font-family:Lora,Georgia,serif;font-size:21px;font-style:italic;color:var(--destaque);margin-top:20px}
+
+  /* módulos */
+  .modulos{text-align:left;margin-top:24px}
+  details.mod{background:#fff;border:1px solid #e6dfcd;border-radius:12px;margin:10px 0;overflow:hidden}
+  details.mod summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;padding:12px 14px}
+  details.mod summary::-webkit-details-marker{display:none}
+  details.mod summary img{width:62px;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .mod .n{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--vinho)}
+  .mod .t{font-family:Lora,Georgia,serif;font-size:18px;font-weight:600;color:var(--titulo);line-height:1.25}
+  .mod .ver{font-size:13.5px;color:var(--verde-esc);font-weight:600;margin-top:2px}
+  .mod .ver::after{content:" ▾"}
+  details.mod[open] .ver::after{content:" ▴"}
+  details.mod[open] .ver span{display:none}
+  details.mod[open] .ver::before{content:"Fechar capítulos"}
+  .mod ol{padding:4px 20px 16px 50px;font-size:15.5px;color:#36323a}
+  .mod ol li{margin:3px 0}
+  .mod .extra{padding:0 20px 16px;font-size:14px;color:var(--cinza)}
+
+  /* comece aqui */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;text-align:left;margin-top:22px}
+  .duo img{border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .duo ul{list-style:none}
+  .duo li{padding-left:22px;position:relative;margin:7px 0;font-size:15.5px}
+  .duo li::before{content:"✦";position:absolute;left:0;color:var(--ouro)}
+
+  /* combo escuro */
+  .capas3{display:flex;justify-content:center;gap:10px;margin:-6px 0 18px}
+  .capas3 img{width:30%;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .itens{list-style:none;text-align:left;margin:16px 0}
+  .itens li{border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0}
+  .itens b{font-family:Lora,Georgia,serif;font-size:18px;color:#fff;display:block}
+  .itens small{font-size:15px;color:#cfc8b9}
+  .itens .num{color:#e6c77a;margin-right:6px}
+
+  /* planos */
+  .planos{display:grid;gap:22px;margin-top:26px;text-align:left}
+  .plano{background:#fff;border:1px solid #e1dac8;border-radius:16px;padding:26px 22px;position:relative}
+  .plano.top{border:2px solid var(--verde);box-shadow:0 14px 40px rgba(25,135,84,.16)}
+  .selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:30px;white-space:nowrap}
+  .plano h3{text-align:center}
+  .plano .sub{text-align:center;font-size:15px;color:var(--cinza);margin:4px 0 14px}
+  .plano ul{list-style:none;margin-bottom:12px}
+  .plano li{padding:7px 0 7px 28px;position:relative;border-bottom:1px dashed #ece6d8;font-size:15.5px}
+  .plano li::before{content:"✓";position:absolute;left:4px;color:var(--verde);font-weight:700}
+  .plano li.bonus{font-weight:600;color:var(--vinho)}
+  .plano li.bonus::before{content:"★";color:var(--ouro)}
+  .plano .preco-bloco{text-align:center;margin-top:8px}
+  .entre{text-align:center;font-weight:600;color:var(--vinho);font-size:15px}
+  .entre div{font-size:22px;line-height:1}
+
+  /* garantia */
+  .garantia{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;text-align:left;background:#fff;border:1px solid #e6dfcd;border-radius:16px;padding:22px;margin-top:18px}
+  .medalha{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e6c77a,#b4913f 70%);display:grid;place-items:center;text-align:center;color:#fff;font-family:Lora,Georgia,serif;font-weight:700;line-height:1;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
+  .medalha b{font-size:34px;display:block} .medalha small{font-size:11px;letter-spacing:.1em}
+
+  /* faq */
+  .faq{text-align:left;margin-top:20px}
+  .faq details{background:#fff;border:1px solid #e6dfcd;border-radius:10px;margin:8px 0}
+  .faq summary{cursor:pointer;list-style:none;padding:15px 44px 15px 16px;font-weight:600;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:16px;top:11px;font-size:22px;color:var(--vinho)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{padding:0 16px 16px;color:#3a363e;font-size:16px}
+
+  .recusa{display:block;margin-top:16px;font-size:14px;color:#a9a396;text-decoration:underline}
+  footer{background:var(--pergaminho);padding:34px 0 40px;text-align:center;font-size:13.5px;color:var(--cinza)}
+  footer .marca{font-family:Lora,Georgia,serif;font-size:19px;color:var(--titulo);margin-bottom:8px}
+
+  @media (min-width:720px){
+          .grelha{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (max-width:380px){
+          .duo{grid-template-columns:1fr}
+    .duo img{max-width:220px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="barra">Acesso imediato <span>·</span> PDFs para ler no telemóvel ou imprimir</div>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="olho">✝ Curso de Teologia Católica para Leigos</div>
+    <h1>Vais à Missa e rezas o terço. Agora <em>percebe a fé</em> em que acreditas.</h1>
+    <p class="lead">A Missa parte a parte, a Bíblia, Nossa Senhora e Fátima, os sacramentos e as perguntas difíceis, explicados de forma simples, mesmo que nunca tenhas estudado teologia.</p>
+
+    <p class="mostra">Vê por dentro o que recebes:</p>
+    <div class="mock"><img src="hero.jpg" alt="O curso A Fé Explicada no tablet, no telemóvel e impresso" fetchpriority="high"></div>
+
+    <ul class="checks">
+      <li>7 módulos e 81 capítulos</li>
+      <li>Baseado no Catecismo da Igreja Católica</li>
+      <li>Plano de estudos de 8 semanas</li>
+      <li>Do básico ao avançado</li>
+    </ul>
+
+    <div class="preco-bloco">
+      <div class="por">Acesso para sempre por apenas</div>
+      <div class="valor">9,90 €</div>
+      <div class="nota">Pagamento único. Sem mensalidades.</div>
+    </div>
+    <a class="btn" href="#planos">Quero perceber a minha fé</a>
+    <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+  </div>
+</section>
+
+<!-- 2. O QUE É -->
+<section class="sec sec-marfim">
+  <div class="wrap">
+    <div class="olho">Por dentro do curso</div>
+    <h2>Toda a fé católica arrumada em <em>PDFs que lês onde quiseres</em>.</h2>
+    <p class="lead">Chega de juntar respostas soltas da internet sem saber em quem confiar. Os temas principais da teologia católica estão num só lugar, por ordem, com um plano para te dizer o que ler em cada semana.</p>
+    <div class="foto"><img src="telemovel.jpg" alt="Leitura de um capítulo do curso no telemóvel, num café"></div>
+    <p class="legenda">Um capítulo do Módulo 2 aberto no telemóvel</p>
+    <div class="grelha">
+      <img src="modulo2-p6.jpg" alt="Página do capítulo A Liturgia Eucarística">
+      <img src="modulo5-p12.jpg" alt="Página do capítulo O que é o pecado">
+      <img src="modulo7-p6.jpg" alt="Página do capítulo As orações essenciais">
+      <img src="modulo1-p10.jpg" alt="Página do capítulo O que é a Teologia">
+    </div>
+    <ul class="lista-v">
+      <li>Começas do zero, sem precisar de saber nada antes.</li>
+      <li>Lês no telemóvel, no tablet ou no computador.</li>
+      <li>Imprimes as páginas que quiseres.</li>
+      <li>Voltas ao capítulo certo sempre que te surge uma dúvida.</li>
+      <li>Cada capítulo indica onde aprofundar no Catecismo.</li>
+    </ul>
+    <a class="btn" href="#planos">Quero ter acesso aos PDFs</a>
+  </div>
+</section>
+
+<!-- 3. PERGUNTAS -->
+<section class="sec sec-perg">
+  <div class="wrap">
+    <h2>Consegues responder a estas perguntas <em>sobre a tua própria fé</em>?</h2>
+    <ul class="perguntas">
+      <li>O que acontece no altar no momento da consagração?</li>
+      <li>Porque é que a Bíblia católica tem 73 livros e a protestante tem 66?</li>
+      <li>Se só se adora a Deus, porque pedimos a Nossa Senhora e aos santos que rezem por nós?</li>
+      <li>O que pediu Nossa Senhora aos três pastorinhos em Fátima?</li>
+      <li>Qual é a diferença entre pecado mortal e pecado venial?</li>
+      <li>O que respondes a quem te diz que a Igreja é contra a ciência?</li>
+    </ul>
+    <p class="lead">Muita gente fez a catequese em criança e nunca mais ninguém lhe explicou a fé como adulto. Estas respostas, e muitas outras, estão no curso, cada uma no seu capítulo.</p>
+    <a class="btn" href="#planos">Quero as respostas</a>
+  </div>
+</section>
+
+<!-- 4. IDENTIFICAÇÃO -->
+<section class="sec sec-marfim">
+  <div class="wrap">
+    <h2>A fé que vives <em>merece ser conhecida</em>.</h2>
+    <p class="lead">És católico desde pequeno. Vais à Missa ao domingo, tens devoção a Nossa Senhora e procuras viver como a Igreja ensina.</p>
+    <p class="lead">Mesmo assim, há coisas que nunca percebeste bem. Não é falta de fé. Foi falta de quem te explicasse com calma.</p>
+    <div class="foto"><img src="igreja.jpg" alt="Duas pessoas a rezar num banco de uma igreja portuguesa com azulejos"></div>
+    <p class="lead">Este curso foi escrito para isso: pegar no que já fazes, a Missa, o terço, a confissão, e explicar o porquê de cada coisa, em linguagem simples e com a doutrina da Igreja.</p>
+    <p class="frase">Não precisas de ser teólogo para conhecer a tua fé.</p>
+  </div>
+</section>
+
+<!-- 5. MÓDULOS -->
+<section class="sec sec-perg" id="modulos">
+  <div class="wrap">
+    <h2>Tudo o que <em>vais aprender</em>.</h2>
+    <p class="lead">São 7 módulos, do Credo às perguntas difíceis. Toca em cada módulo para ver os capítulos.</p>
+    <div class="modulos">
+
+      <details class="mod" open>
+        <summary><img src="modulo1-p1.jpg" alt=""><div><div class="n">MÓDULO 01</div><div class="t">O essencial da fé católica</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>O Credo, frase a frase</li><li>A Santíssima Trindade</li><li>Jesus Cristo, verdadeiro Deus e verdadeiro homem</li><li>A Igreja: Escritura, Tradição e Magistério</li><li>Os sete sacramentos</li><li>As últimas coisas</li><li>Como usar o Catecismo para tirar dúvidas</li><li>O que é a Teologia</li><li>História da Igreja em 12 momentos (I)</li><li>História da Igreja em 12 momentos (II)</li></ol>
+        <p class="extra">+ checklist de aplicação e mapa do módulo</p>
+      </details>
+
+      <details class="mod">
+        <summary><img src="modulo2-p1.jpg" alt=""><div><div class="n">MÓDULO 02</div><div class="t">A Santa Missa e os Sacramentos</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>O que é a Missa</li><li>Os ritos iniciais</li><li>A Liturgia da Palavra</li><li>A Liturgia Eucarística</li><li>O que acontece na consagração</li><li>A comunhão e os ritos finais</li><li>O ano litúrgico e as suas cores</li><li>O Batismo</li><li>A Confirmação (Crisma)</li><li>A Eucaristia na vida de todos os dias</li><li>A Confissão, passo a passo</li><li>A Unção dos Doentes</li><li>A Ordem</li><li>O Matrimónio</li></ol>
+        <p class="extra">+ checklist de aplicação e mapa do módulo</p>
+      </details>
+
+      <details class="mod">
+        <summary><img src="modulo3-p1.jpg" alt=""><div><div class="n">MÓDULO 03</div><div class="t">Ler a Bíblia com a Igreja</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>Como a Bíblia está organizada</li><li>Porque a Bíblia católica tem mais livros</li><li>Os sentidos da Escritura</li><li>Ler um texto no seu contexto</li><li>A Lectio Divina passo a passo</li><li>Por onde começar</li><li>Os quatro Evangelhos</li><li>Vinte parábolas de Jesus (I)</li><li>Vinte parábolas de Jesus (II)</li><li>São Paulo, o Apóstolo dos gentios</li><li>As cartas de Paulo, uma a uma</li></ol>
+        <p class="extra">+ checklist de aplicação e mapa do módulo</p>
+      </details>
+
+      <details class="mod">
+        <summary><img src="modulo4-p1.jpg" alt=""><div><div class="n">MÓDULO 04</div><div class="t">Nossa Senhora e Fátima</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>Os quatro dogmas marianos</li><li>Honrar Maria, adorar só a Deus</li><li>Fátima, 1917</li><li>A mensagem de Fátima</li><li>São Francisco e Santa Jacinta Marto</li><li>Lourdes e Guadalupe</li><li>O que é uma revelação privada</li><li>Como rezar o terço</li><li>Os títulos de Nossa Senhora</li><li>Nossa Senhora em Portugal</li></ol>
+        <p class="extra">+ checklist de aplicação e mapa do módulo</p>
+      </details>
+
+      <details class="mod">
+        <summary><img src="modulo5-p1.jpg" alt=""><div><div class="n">MÓDULO 05</div><div class="t">Viver a fé</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>A lei de Deus é um caminho</li><li>Os Dez Mandamentos, um a um (capítulos 2 a 9)</li><li>O que é o pecado</li><li>As virtudes</li><li>As obras de misericórdia</li><li>Exame de consciência</li><li>Os mandamentos da Igreja</li></ol>
+        <p class="extra">14 capítulos + checklist de aplicação e mapa do módulo</p>
+      </details>
+
+      <details class="mod">
+        <summary><img src="modulo6-p1.jpg" alt=""><div><div class="n">MÓDULO 06</div><div class="t">Fé e razão</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>Fé e razão não se opõem</li><li>As cinco vias de São Tomás de Aquino</li><li>Se Deus é bom, porque existe o mal?</li><li>A lei natural</li><li>Ciência e fé</li><li>Como responder às perguntas difíceis</li><li>As páginas escuras da história</li><li>Perguntas de hoje, respostas curtas</li><li>Falar de fé com quem se afastou</li></ol>
+        <p class="extra">+ checklist de aplicação e mapa do módulo</p>
+      </details>
+
+      <details class="mod">
+        <summary><img src="modulo7-p1.jpg" alt=""><div><div class="n">MÓDULO 07</div><div class="t">Santos e oração</div><div class="ver"><span>Ver capítulos</span></div></div></summary>
+        <ol><li>Porque rezamos aos santos</li><li>O que é rezar</li><li>Um dia de oração</li><li>As orações essenciais</li><li>O Angelus e a oração da Igreja</li><li>Devoções que a Igreja recomenda</li><li>Quando custa rezar</li><li>Como escolher o teu santo</li><li>Santo António de Lisboa</li><li>A Rainha Santa Isabel</li><li>São Nuno de Santa Maria</li><li>Mais santos portugueses</li><li>Santos para todas as fases da vida</li></ol>
+        <p class="extra">+ checklist de aplicação e mapa do módulo</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- 6. COMECE AQUI -->
+<section class="sec sec-creme">
+  <div class="wrap">
+    <div class="olho">Não sabes por onde começar?</div>
+    <h2>Recebes também o guia <em>Comece aqui</em>.</h2>
+    <p class="lead">Não tens de ler tudo de uma vez. Abres o guia, segues o plano e avanças ao teu ritmo.</p>
+    <div class="duo">
+      <img src="plano.jpg" alt="Plano de estudos de 8 semanas impresso, numa mesa com café e terço">
+      <ul>
+        <li>Plano de estudos de 8 semanas, com uma prática para cada semana</li>
+        <li>Índice geral de todos os módulos, com o número da página</li>
+        <li>Glossário com 46 termos explicados</li>
+        <li>Mapa dos 7 módulos para veres o curso inteiro numa página</li>
+      </ul>
+    </div>
+    <a class="btn" href="#planos">Quero começar a estudar</a>
+  </div>
+</section>
+
+<!-- 7. COMBO (ESCURO) -->
+<section class="sec sec-escuro">
+  <div class="wrap">
+    <div class="olho">✦ A nossa opção mais completa</div>
+    <h2>Por mais 5 €, levas também <em>3 bónus de oração</em>.</h2>
+    <p class="lead">Perceber a fé é metade do caminho. A outra metade é rezar todos os dias. Os bónus dão-te com que rezar o ano inteiro: as festas, os pedidos e a entrega a Nossa Senhora.</p>
+    <div class="foto"><img src="combo.jpg" alt="O curso A Fé Explicada e o bónus Rezar com os Salmos, impressos e no tablet"></div>
+    <div class="capas3"><img src="capa-consagracao.jpg" alt="Capa do bónus Consagração a Nossa Senhora em 33 dias"><img src="capa-novenas.jpg" alt="Capa do bónus Novenas para o ano todo"><img src="capa-bonus.jpg" alt="Capa do bónus Rezar com os Salmos em 8 semanas"></div>
+    <ul class="itens">
+      <li><b><span class="num">01.</span>O curso A Fé Explicada completo</b><small>Os 7 módulos e o guia Comece aqui.</small></li>
+      <li><b><span class="num">02.</span>Bónus: Consagração a Nossa Senhora em 33 dias</b><small>O caminho de São Luís de Montfort, o mesmo que inspirou o “Totus tuus” de São João Paulo II. Um texto curto por dia, as orações e o ato de consagração para assinar.</small></li>
+      <li><b><span class="num">03.</span>Bónus: Novenas para o ano todo</b><small>12 novenas, de São José ao Natal, passando por Fátima, Santo António e a Imaculada. Com o calendário de quando começar cada uma.</small></li>
+      <li><b><span class="num">04.</span>Bónus: Rezar com os Salmos em 8 semanas</b><small>Um Salmo por dia, em 5 minutos, e os primeiros passos na Liturgia das Horas.</small></li>
+    </ul>
+    <div class="preco-bloco">
+      <div class="por" style="color:#cfc8b9">Tudo isto por apenas</div>
+      <div class="valor" style="color:#fff">14,90 €</div>
+      <div class="nota" style="color:#7fd3a8">Pagamento único. Sem mensalidades.</div>
+    </div>
+    <a class="btn" href="#planos">Sim, quero levar tudo</a>
+    <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+  </div>
+</section>
+
+<!-- 8. PLANOS -->
+<section class="sec sec-perg" id="planos">
+  <div class="wrap">
+    <h2>Escolhe <em>como queres começar</em>.</h2>
+    <p class="lead">As duas opções dão acesso imediato e para sempre.</p>
+    <div class="planos">
+
+      <div class="plano">
+        <h3>A Fé Explicada</h3>
+        <p class="sub">Para quem quer perceber o que a Igreja ensina.</p>
+        <ul>
+          <li>7 módulos em PDF, 81 capítulos</li>
+          <li>Guia Comece aqui com plano de 8 semanas</li>
+          <li>Índice geral e glossário</li>
+          <li>Checklist e mapa no fim de cada módulo</li>
+          <li>Acesso para sempre</li>
+        </ul>
+        <div class="preco-bloco">
+          <div class="valor">9,90 €</div>
+          <div class="nota">Pagamento único. Sem mensalidades.</div>
+        </div>
+        <a class="btn" href="#" data-checkout="basico">Quero o curso</a>
+        <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+      </div>
+
+      <div class="entre">Por mais 5 €<div>↓</div>levas também 3 bónus de oração</div>
+
+      <div class="plano top">
+        <span class="selo">★ A MAIS ESCOLHIDA</span>
+        <h3>A Fé Explicada + 3 bónus</h3>
+        <p class="sub">Para perceber a fé e rezar com ela todos os dias.</p>
+        <ul>
+          <li>Tudo o que está no curso</li>
+          <li>7 módulos em PDF, 81 capítulos</li>
+          <li>Guia Comece aqui com plano de 8 semanas</li>
+          <li class="bonus">Bónus: Consagração a Nossa Senhora em 33 dias</li>
+          <li class="bonus">Bónus: Novenas para o ano todo (12 novenas)</li>
+          <li class="bonus">Bónus: Rezar com os Salmos em 8 semanas</li>
+          <li>166 páginas no total</li>
+          <li>Acesso para sempre</li>
+        </ul>
+        <div class="preco-bloco">
+          <div class="por">Tudo isto por apenas</div>
+          <div class="valor">14,90 €</div>
+          <div class="nota">Pagamento único. Sem mensalidades.</div>
+        </div>
+        <a class="btn" href="#" data-checkout="completo">Sim, quero levar tudo</a>
+        <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+      </div>
+
+    </div>
+    <p style="font-size:14px;color:var(--cinza);margin-top:18px">Recebes o acesso por e-mail logo após a confirmação do pagamento.</p>
+  </div>
+</section>
+
+<!-- 9. GARANTIA -->
+<section class="sec sec-marfim">
+  <div class="wrap">
+    <h2>Tens 15 dias para <em>ver tudo com calma</em>.</h2>
+    <div class="garantia">
+      <div class="medalha"><div><b>15</b><small>DIAS</small></div></div>
+      <div>
+        <p>Compras, recebes os PDFs e lês com tempo.</p>
+        <p>Se achares que o curso não é para ti, pedes o reembolso total nos 15 dias seguintes à compra. Sem perguntas.</p>
+      </div>
+    </div>
+    <a class="btn" href="#planos">Quero o meu acesso</a>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="sec sec-perg">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Preciso de saber alguma coisa antes?</summary><p>Não. O curso começa pelo Credo e explica cada termo novo. O glossário do guia Comece aqui ajuda quando aparece uma palavra difícil.</p></details>
+      <details><summary>O curso tem vídeos?</summary><p>Não. São PDFs para ler e imprimir, com tabelas, passos numerados e um resumo no fim de cada módulo.</p></details>
+      <details><summary>Qual é a diferença entre as duas opções?</summary><p>A opção de 9,90 € tem os 7 módulos e o guia Comece aqui. A opção de 14,90 € tem tudo isso e mais 3 bónus: a Consagração a Nossa Senhora em 33 dias, as Novenas para o ano todo e Rezar com os Salmos em 8 semanas.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Por e-mail, logo após a confirmação do pagamento.</p></details>
+      <details><summary>Posso ler no telemóvel?</summary><p>Sim. Os PDFs abrem no telemóvel, no tablet e no computador.</p></details>
+      <details><summary>Posso imprimir?</summary><p>Sim. As páginas estão em formato A4, prontas a imprimir.</p></details>
+      <details><summary>Há mensalidade?</summary><p>Não. Pagas uma vez e ficas com os PDFs para sempre.</p></details>
+      <details><summary>O conteúdo segue a doutrina da Igreja?</summary><p>Sim. O curso segue o Catecismo da Igreja Católica, a Sagrada Escritura e o Magistério. Cada capítulo indica os números do Catecismo onde podes aprofundar.</p></details>
+      <details><summary>Dá certificado?</summary><p>Não. É um curso para estudo pessoal, sem certificado académico.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Tens 15 dias para pedir o reembolso total.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FECHO -->
+<section class="sec sec-escuro">
+  <div class="wrap">
+    <h2>Aprofunda a fé que <em>já faz parte da tua vida</em>.</h2>
+    <div class="foto"><img src="colecao.jpg" alt="Os módulos do curso A Fé Explicada impressos, numa igreja"></div>
+    <p class="lead">Podes começar hoje a perceber a Missa, a Bíblia e o que a Igreja ensina.</p>
+    <div class="preco-bloco" style="margin-top:22px">
+      <div class="por" style="color:#cfc8b9">A Fé Explicada + 3 bónus</div>
+      <div class="valor" style="color:#fff">14,90 €</div>
+      <div class="nota" style="color:#7fd3a8">Pagamento único. Acesso para sempre.</div>
+    </div>
+    <a class="btn" href="#" data-checkout="completo">Sim, quero começar hoje</a>
+    <a class="recusa" href="#" data-checkout="basico">Prefiro só o curso por 9,90 €.</a>
+    <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="marca">A Fé Explicada</div>
+    <p>Conhece a fé que vives. Percebe aquilo em que acreditas.</p>
+    <p style="margin-top:14px">Projeto independente de estudo pessoal, baseado no Catecismo da Igreja Católica, na Sagrada Escritura e na Tradição. Sem vínculo oficial a nenhuma diocese, paróquia ou faculdade.</p>
+    <p style="margin-top:14px">© 2026 A Fé Explicada</p>
+  </div>
+</footer>
+
+<script>
+  // Cola aqui os links do checkout. Enquanto estiverem vazios, os botões levam aos planos.
+  const CHECKOUT = { basico: "https://pay.hotmart.com/H108901021H", completo: "https://pay.hotmart.com/Q108901150C" };
+  document.querySelectorAll("[data-checkout]").forEach(a => {
+    const url = CHECKOUT[a.dataset.checkout];
+    a.href = url || "#planos";
+  });
+</script>
+</body>
+</html>
