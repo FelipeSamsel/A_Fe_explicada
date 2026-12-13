@@ -29,7 +29,8 @@
     fbq("track", "PageView");
     if(document.querySelector("[data-checkout]")) {
       fbq("track", "ViewContent", {content_name:"A Fé Explicada"});
-      if(FADS_AREA){ var t = document.createElement("script"); t.src = "https://fads-tsc.vercel.app/track.js"; t.setAttribute("data-area", FADS_AREA); document.head.appendChild(t); }
+      if(FADS_AREA){ var t = document.createElement("script"); t.src = "https://fads-tsc.vercel.app/track.js"; t.setAttribute("data-area", FADS_AREA); document.head.appendChild(t);
+        var l = document.createElement("script"); l.src = "https://gui-dashboard-bice.vercel.app/live.js"; l.setAttribute("data-area", FADS_AREA); l.setAttribute("data-offer", "A Fé Explicada"); document.head.appendChild(l); }
     }
   }
   document.addEventListener("click", function(ev){
@@ -42,8 +43,8 @@
 
   function apagarCookiesMeta(){
     ["_fbp","_fbc"].forEach(function(n){ document.cookie = n+"=; Max-Age=0; path=/"; document.cookie = n+"=; Max-Age=0; path=/; domain=."+location.hostname; });
-    document.cookie = "_tuid=; Max-Age=0; path=/";
-    try{ ["_tuid","_tutm","_tfbc","_tfbclid"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+    document.cookie = "_tuid=; Max-Age=0; path=/"; document.cookie = "fads_uid=; Max-Age=0; path=/";
+    try{ ["fads_uid","_tuid","_tutm","_tfbc","_tfbclid"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
   }
   function escolher(v){
     var antes = ler(); guardar(v);
