@@ -30,7 +30,7 @@
     if(document.querySelector("[data-checkout]")) {
       fbq("track", "ViewContent", {content_name:"A Fé Explicada"});
       if(FADS_AREA){ var t = document.createElement("script"); t.src = "https://fads-tsc.vercel.app/track.js"; t.setAttribute("data-area", FADS_AREA); document.head.appendChild(t);
-        var l = document.createElement("script"); l.src = "https://gui-dashboard-bice.vercel.app/live.js"; l.setAttribute("data-area", FADS_AREA); l.setAttribute("data-offer", "A Fé Explicada"); document.head.appendChild(l); }
+        var l = document.createElement("script"); l.src = "https://fads-tsc.vercel.app/live.js"; l.setAttribute("data-area", FADS_AREA); l.setAttribute("data-offer", "A Fé Explicada"); document.head.appendChild(l); }
     }
   }
   document.addEventListener("click", function(ev){
