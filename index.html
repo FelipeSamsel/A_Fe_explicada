@@ -52,7 +52,7 @@
   .preco-bloco .por{font-size:15px;color:var(--cinza)}
   .preco-bloco .valor{font-family:Lora,Georgia,serif;font-size:46px;font-weight:700;color:var(--titulo);line-height:1.1}
   .preco-bloco .nota{font-size:14px;color:var(--verde-esc);font-weight:600}
-  .btn{display:block;width:100%;max-width:440px;margin:22px auto 0;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;padding:18px 16px;border-radius:12px;box-shadow:0 6px 0 var(--verde-esc),0 10px 24px rgba(25,135,84,.28);transition:transform .12s}
+  .btn{display:block;width:100%;max-width:440px;margin:22px auto 0;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.04em;text-align:center;text-transform:uppercase;padding:18px 16px;border-radius:12px;box-shadow:0 6px 0 var(--verde-esc),0 10px 24px rgba(25,135,84,.28);transition:transform .12s}
   .btn:hover{transform:translateY(-2px)}
   .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--verde-esc)}
   .confia{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--cinza);margin-top:14px}
@@ -113,7 +113,16 @@
   /* planos */
   .planos{display:grid;gap:22px;margin-top:26px;text-align:left}
   .plano{background:#fff;border:1px solid #e1dac8;border-radius:16px;padding:26px 22px;position:relative}
-  .plano.top{border:2px solid var(--verde);box-shadow:0 14px 40px rgba(25,135,84,.16)}
+  .plano.top{background:linear-gradient(170deg,#1b2a52 0,#0e1630 100%);color:#f3ecdc;border:3px solid #d9b45b;box-shadow:0 18px 46px rgba(14,22,48,.38);padding-top:34px}
+  .plano.top h3,.plano.top .valor{color:#fff}
+  .plano.top .sub,.plano.top .por,.plano.top .confia{color:#cfc8b9}
+  .plano.top li{border-bottom-color:rgba(255,255,255,.16)}
+  .plano.top li::before{color:#7fd3a8}
+  .plano.top li.bonus,.plano.top li.bonus::before{color:#f2cf7a}
+  .plano.top .nota{color:#7fd3a8}
+  .plano.top .btn{background:#f0c24b;color:#141c38;box-shadow:0 6px 0 #b98a1d,0 10px 24px rgba(240,194,75,.25)}
+  .plano.top .btn:active{box-shadow:0 3px 0 #b98a1d}
+  .plano.top .selo{background:#f0c24b;color:#141c38;font-size:13px;top:-16px;padding:6px 16px}
   .selo{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--verde);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:30px;white-space:nowrap}
   .plano h3{text-align:center}
   .plano .sub{text-align:center;font-size:15px;color:var(--cinza);margin:4px 0 14px}
@@ -375,7 +384,7 @@
       <div class="entre">Por mais 5 €<div>↓</div>levas também 3 bónus de oração</div>
 
       <div class="plano top">
-        <span class="selo">★ A MAIS ESCOLHIDA</span>
+        <span class="selo">★ A MAIS COMPLETA</span>
         <h3>A Fé Explicada + 3 bónus</h3>
         <p class="sub">Para perceber a fé e rezar com ela todos os dias.</p>
         <ul>
