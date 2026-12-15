@@ -160,6 +160,52 @@
           .duo{grid-template-columns:1fr}
     .duo img{max-width:220px;margin:0 auto}
   }
+
+  /* primeira dobra curta: VSL, preço e botão visíveis no telemóvel */
+  .hero{padding:16px 0 40px}
+  .hero .olho{margin-bottom:6px;font-size:12px}
+  .hero h1{font-size:clamp(21px,5.7vw,38px);line-height:1.18;margin:0 0 10px}
+  .hero .vsl{width:100%;max-width:min(400px,calc((100svh - 370px) * .8));min-width:200px;margin:0 auto 12px}
+  .preco-curto .por{font-size:16px;color:var(--tinta)}
+  .valor-linha{font-family:Lora,Georgia,serif;font-size:30px;font-weight:700;color:var(--titulo);white-space:nowrap}
+  .preco-curto .nota{font-size:13.5px}
+  .btn-hero{margin-top:10px;font-size:15.5px;padding:16px 12px}
+  .hero .confia{margin-top:10px;gap:12px;font-size:12.5px}
+  .depois-dobra{margin-top:30px}
+  .depois-dobra .checks{margin-top:16px}
+  @media (min-width:720px){ .hero{padding:24px 0 46px} }
+
+  /* modelagem: topo, bónus, barra fixa */
+  .hero .lead-hero{font-size:16px;margin:0 0 12px}
+  .hero .mostra{margin:6px 0 10px;font-weight:600;font-size:16px}
+  .checks-hero{display:flex!important;flex-wrap:wrap;justify-content:center;gap:2px 9px;margin:0 0 8px!important;font-size:12.5px}
+  .checks-hero li{margin:0!important;padding-left:18px!important}
+  .hero .vsl{max-width:min(400px,calc((100svh - 520px) * .8));min-width:210px;margin-bottom:12px}
+  .hero .preco-bloco .valor{font-size:40px}
+  .hero .preco-bloco .por{font-size:14px}
+  .hero .mostra{margin:2px 0 8px!important;font-size:15px!important}
+  .hero .lead-hero{font-size:15px!important;line-height:1.45}
+  .confia-hero span::before{content:"✓ ";color:var(--verde);font-weight:700}
+  .bonus-cards{display:grid;gap:16px;margin-top:18px;text-align:left}
+  .bcard{display:grid;grid-template-columns:96px 1fr;gap:14px;background:#fff;border:1px solid #e1dac8;border-radius:14px;padding:16px;align-items:start}
+  .bcard img{width:96px;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .bcard h3{font-size:18px;margin:2px 0 6px}
+  .bcard ul{list-style:none;margin:0 0 6px}
+  .bcard li{padding-left:20px;position:relative;font-size:15px;margin:2px 0}
+  .bcard li::before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:700}
+  .bcard p{font-size:14.5px;color:var(--cinza)}
+  .bn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vinho);color:#fff;font-weight:700;font-size:14px}
+  .plano-img{width:100%;max-width:300px;margin:0 auto 14px;border-radius:12px;box-shadow:0 10px 24px rgba(15,15,26,.2)}
+  .sec-curta{padding:40px 0}
+  .btn-sec{background:#fff;color:var(--verde-esc);border:2px solid var(--verde);box-shadow:none}
+  .fixa{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e1dac8;box-shadow:0 -8px 24px rgba(15,15,26,.12);transform:translateY(110%);transition:transform .25s}
+  .fixa.on{transform:none}
+  body{padding-bottom:72px}
+  .fixa small{display:block;font-size:12px;color:var(--cinza);line-height:1}
+  .fixa b{font-family:Lora,Georgia,serif;font-size:22px;color:var(--titulo)}
+  .fixa a{background:var(--verde);color:#fff;text-decoration:none;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding:13px 18px;border-radius:10px}
+  @media (max-height:800px){ .hero .lead-hero{display:none} .hero .vsl{max-width:min(400px,calc((100svh - 450px) * .8))} }
+  @media (min-width:720px){ .fixa{justify-content:center;gap:28px} }
 </style>
   <!-- vturb: carrega o player mais rápido -->
   <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
@@ -172,7 +218,7 @@
 </head>
 <body>
 
-<div class="barra">Acesso imediato <span>·</span> PDFs para ler no telemóvel ou imprimir</div>
+<div class="barra">Começa hoje <span>·</span> Acesso imediato e vitalício</div>
 
 <main>
 <!-- 1. HERO -->
@@ -180,28 +226,27 @@
   <div class="wrap">
     <div class="olho">✝ Curso de Teologia Católica para Leigos</div>
     <h1>Vives a fé católica. Agora é <em>altura de compreenderes a fundo</em> aquilo em que acreditas.</h1>
-    <p class="lead">A Missa parte a parte, a Bíblia, Nossa Senhora e Fátima, os sacramentos e as perguntas difíceis, explicados de forma simples, mesmo que nunca tenhas estudado teologia.</p>
+    <p class="lead lead-hero">Percebe a Santa Missa, a Bíblia, Nossa Senhora, os Sacramentos e o que a Igreja ensina, mesmo que nunca tenhas estudado Teologia.</p>
+    <p class="mostra">Vê por dentro tudo o que vais receber:</p>
 
     <div class="vsl">
       <vturb-smartplayer id="vid-6b1c1b1dadeb98933f93f664" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 125% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
       <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/570e74e7-3cb5-4d18-9048-86d7a6bb3982/players/6b1c1b1dadeb98933f93f664/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
 
-    <ul class="checks">
-      <li>Mais de 100 páginas de estudo</li>
-      <li>7 módulos e 81 capítulos</li>
-      <li>Baseado no Catecismo da Igreja Católica</li>
-      <li>Plano de estudos de 8 semanas</li>
+    <ul class="checks checks-hero">
+      <li>+100 páginas</li>
+      <li>Segundo o Catecismo</li>
       <li>Do básico ao avançado</li>
     </ul>
 
     <div class="preco-bloco">
-      <div class="por">Acesso para sempre por apenas</div>
+      <div class="por">Garante o teu acesso para sempre por apenas</div>
       <div class="valor">9,90 €</div>
       <div class="nota">Pagamento único. Sem mensalidades.</div>
     </div>
-    <a class="btn" href="#planos">Quero perceber a minha fé</a>
-    <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
+    <a class="btn btn-hero" href="#planos">Quero aprofundar a minha fé</a>
+    <div class="confia confia-hero"><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
   </div>
 </section>
 
@@ -355,9 +400,48 @@
   </div>
 </section>
 
+<!-- 7b. O QUE MAIS VEM NA OPÇÃO COMPLETA -->
+<section class="sec sec-marfim">
+  <div class="wrap">
+    <h2>Vê o que mais recebes na <em>opção completa</em>.</h2>
+    <div class="bonus-cards">
+      <div class="bcard">
+        <img loading="lazy" decoding="async" src="capa-consagracao.jpg" alt="Capa do bónus Consagração a Nossa Senhora em 33 dias">
+        <div><span class="bn">1</span><h3>Consagração a Nossa Senhora em 33 dias</h3>
+        <ul><li>O caminho de São Luís de Montfort</li><li>Um texto curto por dia</li><li>As orações de cada etapa</li><li>O ato de consagração no 33.º dia</li></ul>
+        <p>O mesmo caminho que inspirou o “Totus tuus” de São João Paulo II.</p></div>
+      </div>
+      <div class="bcard">
+        <img loading="lazy" decoding="async" src="capa-novenas.jpg" alt="Capa do bónus Novenas para o ano todo">
+        <div><span class="bn">2</span><h3>Novenas para o ano todo</h3>
+        <ul><li>12 novenas, de São José ao Natal</li><li>Fátima, Santo António e a Imaculada</li><li>Calendário de quando começar cada uma</li></ul>
+        <p>Rezas cada festa do ano com a novena certa, no dia certo.</p></div>
+      </div>
+      <div class="bcard">
+        <img loading="lazy" decoding="async" src="capa-bonus.jpg" alt="Capa do bónus Rezar com os Salmos em 8 semanas">
+        <div><span class="bn">3</span><h3>Rezar com os Salmos em 8 semanas</h3>
+        <ul><li>Um Salmo por dia, durante 56 dias</li><li>Os primeiros passos na Liturgia das Horas</li></ul>
+        <p>Rezas com as mesmas palavras que a Igreja reza todos os dias.</p></div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:22px">Na opção completa levas o curso inteiro e os 3 bónus por <b>14,90 €</b>, só mais 5 € do que o curso sozinho.</p>
+    <a class="btn" href="#planos">Quero a opção completa</a>
+  </div>
+</section>
+
+<!-- 7c. PORQUE DEIXAR PARA DEPOIS -->
+<section class="sec sec-creme sec-curta">
+  <div class="wrap">
+    <h2>Porquê deixar para depois o que <em>podes começar a perceber hoje</em>?</h2>
+    <p class="lead">Não precisas de esperar ter mais tempo nem de saber Teologia.</p>
+    <p class="frase">Compras uma vez. Consultas sempre que precisares.</p>
+  </div>
+</section>
+
 <!-- 8. PLANOS -->
 <section class="sec sec-perg" id="planos">
   <div class="wrap">
+    <div class="olho">Garante o teu acesso</div>
     <h2>Escolhe <em>como queres começar</em>.</h2>
     <p class="lead">As duas opções dão acesso imediato e para sempre.</p>
     <div class="planos">
@@ -365,6 +449,7 @@
       <div class="plano">
         <h3>A Fé Explicada</h3>
         <p class="sub">Para quem quer perceber o que a Igreja ensina.</p>
+        <img class="plano-img" loading="lazy" decoding="async" src="hero.jpg" alt="O curso A Fé Explicada no tablet, no telemóvel e impresso">
         <ul>
           <li>Mais de 100 páginas de estudo</li>
           <li>7 módulos em PDF, 81 capítulos</li>
@@ -387,6 +472,7 @@
         <span class="selo">★ A MAIS COMPLETA</span>
         <h3>A Fé Explicada + 3 bónus</h3>
         <p class="sub">Para perceber a fé e rezar com ela todos os dias.</p>
+        <img class="plano-img" loading="lazy" decoding="async" src="combo.jpg" alt="O curso A Fé Explicada e os bónus, impressos e no tablet">
         <ul>
           <li>Mais de 160 páginas de estudo e oração</li>
           <li>Tudo o que está no curso</li>
@@ -446,7 +532,7 @@
 </section>
 
 <!-- 11. FECHO -->
-<section class="sec sec-escuro">
+<section class="sec sec-escuro" id="fecho">
   <div class="wrap">
     <h2>Aprofunda a fé que <em>já faz parte da tua vida</em>.</h2>
     <div class="foto"><img loading="lazy" decoding="async" src="colecao.jpg" alt="Os módulos do curso A Fé Explicada impressos, numa igreja"></div>
@@ -461,7 +547,15 @@
     <div class="confia"><span>Pagamento seguro</span><span>Acesso imediato</span><span>Garantia de 15 dias</span></div>
   </div>
 </section>
+<!-- 12. JÁ COMPRASTE -->
+<section class="sec sec-marfim sec-curta">
+  <div class="wrap">
+    <h2 style="font-size:22px">Já compraste? Acede aos teus materiais</h2>
+    <a class="btn btn-sec" href="https://consumer.hotmart.com/" target="_blank" rel="noopener">Aceder aos meus materiais</a>
+  </div>
+</section>
 </main>
+<div class="fixa" id="barra-fixa" aria-hidden="true"><div><small>Desde</small><b>9,90 €</b></div><a href="#planos">Garantir acesso</a></div>
 
 <footer>
   <div class="wrap">
@@ -480,6 +574,19 @@
     const url = CHECKOUT[a.dataset.checkout];
     a.href = url || "#planos";
   });
+</script>
+<script>
+  // Barra fixa: aparece depois do botão do topo e some quando os planos ou o fecho estão no ecrã
+  (function(){
+    var barra=document.getElementById("barra-fixa"), heroBtn=document.querySelector(".btn-hero");
+    var alvos=[document.getElementById("planos"), document.getElementById("fecho")].filter(Boolean);
+    function visivel(el){ var r=el.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0; }
+    function atualizar(){
+      var on = heroBtn.getBoundingClientRect().bottom<0 && !alvos.some(visivel);
+      barra.classList.toggle("on",on); barra.setAttribute("aria-hidden",on?"false":"true");
+    }
+    addEventListener("scroll",atualizar,{passive:true}); addEventListener("resize",atualizar); atualizar();
+  })();
 </script>
 <script src="consentimento.js"></script>
 </body>

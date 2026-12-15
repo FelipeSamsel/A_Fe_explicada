@@ -55,11 +55,11 @@
   function mostrar(){
     if(document.getElementById("aviso-cookies")) return;
     var s = document.createElement("style");
-    s.textContent = "#aviso-cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1f1f1f;border:1px solid #e3dccb;border-radius:14px;box-shadow:0 12px 40px rgba(15,15,26,.3);padding:16px;font:15px/1.5 system-ui,sans-serif;text-align:left}#aviso-cookies a{color:#791c27}#aviso-cookies div{display:flex;gap:10px;margin-top:12px}#aviso-cookies button{flex:1;padding:12px;border-radius:10px;border:2px solid #791c27;background:#fff;color:#791c27;font:600 15px system-ui,sans-serif;cursor:pointer}";
+    s.textContent = "#aviso-cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#fff;color:#1f1f1f;border:1px solid #e3dccb;border-radius:14px;box-shadow:0 12px 40px rgba(15,15,26,.3);padding:12px 14px;font:13.5px/1.45 system-ui,sans-serif;text-align:left}#aviso-cookies a{color:#791c27}#aviso-cookies div{display:flex;gap:10px;margin-top:9px}#aviso-cookies button{flex:1;padding:9px;border-radius:10px;border:2px solid #791c27;background:#fff;color:#791c27;font:600 15px system-ui,sans-serif;cursor:pointer}";
     document.head.appendChild(s);
     var c = document.createElement("section");
     c.id = "aviso-cookies"; c.setAttribute("role","region"); c.setAttribute("aria-label","Aviso de cookies");
-    c.innerHTML = '<p>Com a tua autorização, usamos cookies de marketing, nossos e da Meta, para medir os resultados dos nossos anúncios. Podes recusar e continuar a ver a página normalmente. Sabe mais na <a href="privacidade.html#cookies">Política de Privacidade</a>.</p><div><button type="button" data-v="recusado">Recusar</button><button type="button" data-v="aceite">Aceitar</button></div>';
+    c.innerHTML = '<p>Usamos cookies de marketing, nossos e da Meta, para medir os anúncios. Podes recusar e ver a página na mesma. <a href="privacidade.html#cookies">Política de Privacidade</a>.</p><div><button type="button" data-v="recusado">Recusar</button><button type="button" data-v="aceite">Aceitar</button></div>';
     c.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ escolher(b.dataset.v); }); });
     document.body.appendChild(c);
   }
