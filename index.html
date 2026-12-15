@@ -588,6 +588,20 @@
     addEventListener("scroll",atualizar,{passive:true}); addEventListener("resize",atualizar); atualizar();
   })();
 </script>
+<script>
+  // Botão do pitch da vturb: rola até aos planos sem recarregar a página (mantém os UTMs do anúncio)
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('vturb-smartplayer a[href*="#planos"]');
+    if(!a) return;
+    var alvo = document.getElementById("planos"); if(!alvo) return;
+    e.preventDefault();
+    alvo.scrollIntoView({behavior:"smooth", block:"start"});
+    // as imagens que carregam pelo caminho empurram os planos: corrige a posição no fim
+    [900, 1800].forEach(function(t){ setTimeout(function(){
+      if(Math.abs(alvo.getBoundingClientRect().top) > 30) alvo.scrollIntoView({behavior:"smooth", block:"start"});
+    }, t); });
+  }, true);
+</script>
 <script src="consentimento.js"></script>
 </body>
 </html>
